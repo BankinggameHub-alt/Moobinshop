@@ -164,7 +164,7 @@
 
     <!-- Product Grid -->
     <section>
-      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5"></div>
 
       <div id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 py-14 px-6 text-center">
         <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
@@ -415,7 +415,7 @@
     target="_blank"
     rel="noopener noreferrer"
     aria-label="ຕິດຕໍ່ແອັດມິນທາງ WhatsApp"
-    class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 pl-2.5 pr-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg hover:shadow-xl transition active:scale-95"
+    class="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 pl-2.5 pr-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg hover:shadow-xl transition active:scale-95"
   >
     <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
       <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -549,7 +549,7 @@
               <label for="shippingCarrierSelect" class="block text-xs font-medium text-slate-600 mb-1">ຂົນສົ່ງ</label>
               <select id="shippingCarrierSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-400 focus:bg-white">
                 <option value="ຮຸ່ງອາລຸນ (HAL)">ຮຸ່ງອາລຸນ (HAL)</option>
-                <option value="ອະນຸສິດ (Anousith)">ອະນຸສິດ (Anousith)</option>
+                <option value="ອານຸສິດ (Anousith)">ອານຸສິດ (Anousith)</option>
                 <option value="ມີໄຊ (Mixay)">ມີໄຊ (Mixay)</option>
               </select>
             </div>
@@ -1497,7 +1497,7 @@
     function renderPromoBadgesHtml(product) {
       const list = getProductBadges(product);
       if (!list.length) return "";
-      return `<div class="absolute top-3 right-3 flex flex-col items-end gap-1.5 pointer-events-none">${list.map((b) => `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold shadow-sm ${b.cls}">${b.label}</span>`).join("")}</div>`;
+      return `<div class="absolute top-2 right-2 sm:top-3 sm:right-3 flex flex-col items-end gap-1 pointer-events-none">${list.map((b) => `<span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[11px] font-bold shadow-sm ${b.cls}">${b.label}</span>`).join("")}</div>`;
     }
 
     function renderProducts() {
@@ -1513,24 +1513,24 @@
         const badgeClass = product.inStock ? "bg-emerald-500 text-white" : "bg-slate-600 text-white";
         const badgeText = product.inStock ? "ມີສິນຄ້າ" : "ສິນຄ້າໝົດ";
         return `
-          <article class="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden card-shadow transition duration-200 flex flex-col">
+          <article class="group bg-white rounded-xl sm:rounded-2xl border border-slate-200/80 overflow-hidden card-shadow transition duration-200 flex flex-col">
             <button type="button" data-open-id="${product.id}" class="relative aspect-square bg-slate-100 overflow-hidden block w-full text-left focus:outline-none">
               <img src="${product.image}" alt="${escapeHtml(product.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold shadow-sm ${badgeClass}">${badgeText}</span>
+              <span class="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold shadow-sm ${badgeClass}">${badgeText}</span>
               ${renderPromoBadgesHtml(product)}
             </button>
-            <div class="p-4 sm:p-5 flex flex-col flex-1 gap-3">
-              <div class="space-y-1.5 flex-1">
-                <div class="flex items-center justify-between gap-2">
-                  <p class="text-xs font-medium text-orange-600">${escapeHtml(product.category)}</p>
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-orange-50 text-orange-700 border border-orange-200/70">${formatSold(product.sold)}</span>
+            <div class="p-2.5 sm:p-5 flex flex-col flex-1 gap-2 sm:gap-3">
+              <div class="space-y-1 sm:space-y-1.5 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <p class="text-[10px] sm:text-xs font-medium text-orange-600 truncate">${escapeHtml(product.category)}</p>
+                  <span class="inline-flex items-center px-1.5 py-0.5 sm:px-2 rounded-full text-[9px] sm:text-[11px] font-semibold bg-orange-50 text-orange-700 border border-orange-200/70 whitespace-nowrap">${formatSold(product.sold)}</span>
                 </div>
-                <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${escapeHtml(product.name)}</h2>
-                <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">${escapeHtml(product.description)}</p>
+                <h2 class="text-xs sm:text-lg font-bold text-slate-900 leading-snug line-clamp-2">${escapeHtml(product.name)}</h2>
+                <p class="text-[10px] sm:text-xs text-slate-500 line-clamp-2 leading-relaxed">${escapeHtml(product.description)}</p>
               </div>
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-                <span class="text-lg font-bold text-slate-900">${formatPrice(product.price)}</span>
-                <button type="button" data-open-id="${product.id}" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-orange-500 text-white text-xs font-semibold transition">ເບິ່ງລາຍລະອຽດ</button>
+              <div class="pt-2 sm:pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-3">
+                <span class="text-sm sm:text-lg font-bold text-orange-600 sm:text-slate-900">${formatPrice(product.price)}</span>
+                <button type="button" data-open-id="${product.id}" class="w-full sm:w-auto px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-slate-900 hover:bg-orange-500 text-white text-[11px] sm:text-xs font-semibold transition">ສັ່ງຊື້ສິນຄ້າ</button>
               </div>
             </div>
           </article>
