@@ -153,7 +153,7 @@
             class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-400 transition"
           >
             <option value="all">ທຸກສະຖານະ</option>
-            <option value="in_stock">ມີສິນຄ້າ</option>
+            <option value="in_stock">ພຣີອໍເດີ 5-14 ມື້</option>
             <option value="out_of_stock">ສິນຄ້າໝົດ</option>
           </select>
         </div>
@@ -738,7 +738,7 @@
         <div>
           <label for="formStock" class="block text-xs font-medium text-slate-600 mb-1">ສະຖານະສິນຄ້າ</label>
           <select id="formStock" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-400 focus:bg-white">
-            <option value="true">ມີສິນຄ້າ</option>
+            <option value="true">ພຣີອໍເດີ 5-14 ມື້</option>
             <option value="false">ສິນຄ້າໝົດ</option>
           </select>
         </div>
@@ -1511,12 +1511,12 @@
       elements.emptyState.classList.add("hidden");
       elements.productGrid.innerHTML = items.map((product) => {
         const badgeClass = product.inStock ? "bg-emerald-500 text-white" : "bg-slate-600 text-white";
-        const badgeText = product.inStock ? "ມີສິນຄ້າ" : "ສິນຄ້າໝົດ";
+        const badgeText = product.inStock ? "ພຣີອໍເດີ 5-14 ມື້" : "ສິນຄ້າໝົດ";
         return `
           <article class="group bg-white rounded-xl sm:rounded-2xl border border-slate-200/80 overflow-hidden card-shadow transition duration-200 flex flex-col">
             <button type="button" data-open-id="${product.id}" class="relative aspect-square bg-slate-100 overflow-hidden block w-full text-left focus:outline-none">
               <img src="${product.image}" alt="${escapeHtml(product.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-              <span class="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold shadow-sm ${badgeClass}">${badgeText}</span>
+              <span class="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-semibold shadow-sm whitespace-nowrap ${badgeClass}">${badgeText}</span>
               ${renderPromoBadgesHtml(product)}
             </button>
             <div class="p-2.5 sm:p-5 flex flex-col flex-1 gap-2 sm:gap-3">
@@ -1755,7 +1755,7 @@
         const stockBtnClass = product.inStock
           ? "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
           : "bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200";
-        const stockLabel = product.inStock ? "ມີສິນຄ້າ" : "ສິນຄ້າໝົດ";
+        const stockLabel = product.inStock ? "ພຣີອໍເດີ 5-14 ມື້" : "ສິນຄ້າໝົດ";
         return `
           <div class="bg-white rounded-2xl p-4 border border-slate-200/80 card-shadow flex flex-col sm:flex-row sm:items-center gap-4">
             <div class="flex items-center gap-3.5 flex-1 min-w-0">
@@ -1831,7 +1831,7 @@
           product.inStock = nextStock;
           if (!IS_SUPABASE_CONFIGURED) lsSet(STORAGE_KEY_PRODUCTS, products);
           renderAdmin();
-          showToast(`ປ່ຽນສະຖານະເປັນ ${nextStock ? "ມີສິນຄ້າ" : "ສິນຄ້າໝົດ"}`);
+          showToast(`ປ່ຽນສະຖານະເປັນ ${nextStock ? "ພຣີອໍເດີ 5-14 ມື້" : "ສິນຄ້າໝົດ"}`);
         });
       });
 
@@ -1864,7 +1864,7 @@
       elements.modalDescription.textContent = product.description;
 
       if (product.inStock) {
-        elements.modalStockBadge.textContent = "ມີສິນຄ້າ";
+        elements.modalStockBadge.textContent = "ພຣີອໍເດີ 5-14 ມື້";
         elements.modalStockBadge.className = "absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-semibold shadow-sm bg-emerald-500 text-white";
         elements.orderProductBtn.disabled = false;
         elements.orderProductBtn.className = "flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold transition shadow-sm";
